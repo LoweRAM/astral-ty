@@ -1,0 +1,31 @@
+name: Pull Request
+
+on:
+  push:
+    branches:
+      - candidate
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 🧪 Build and test snap (amd64)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout the source
+        uses: actions/checkout@v6
+
+      - name: 🧪 Build and test snap
+        id: pack
+        uses: canonical/craft-actions/snapcraft/pack@5d072661cd0e3a60ad1b79d6ba93db88344e2b5b # v1
+        with:
+          test: true
+
+      - name: 🔍 Review the built snap
+        uses: snapcrafters/ci/review-snap@9939932ba08b363c5c223bc6edd9650023bf153f # main
+        with:
+          snap: ${{ steps.pack.outputs.snaps }}

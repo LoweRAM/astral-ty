@@ -1,0 +1,21 @@
+summary: Test that ty check fails with type diagnostics on each invalid Python fixture file.
+
+execute: |
+  # Strictly confined snaps cannot access /root/proj (where spread unpacks the project).
+  basedir="$(mktemp -d /home/ty-test.XXXXXX)"
+  trap 'rm -rf "$basedir"' EXIT
+  cp -r fixtures "$basedir/fixtures"
+  cd "$basedir"
+
+  for file in fixtures/*.py; do
+      echo "Checking invalid fixture: $file"
+      if output="$(astral-ty.ty check "$file" 2>&1)"; then
+          echo "expected ty check to fail on $file" >&2
+          exit 1
+      fi
+      echo "$output"
+      if echo "$output" | grep -q "Permission denied"; then
+          echo "unexpected permission error on $file" >&2
+          exit 1
+      fi
+  done
