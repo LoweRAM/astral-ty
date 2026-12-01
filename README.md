@@ -49,7 +49,7 @@ sudo snap refresh astral-ty --channel=candidate
 
 ## Interfaces
 
-The `ty` application runs under `strict` confinement on `core24` and declares the following plugs in [`snap/snapcraft.yaml`](snap/snapcraft.yaml):
+The `ty` application runs under `strict` confinement and declares the following plugs in [`snap/snapcraft.yaml`](snap/snapcraft.yaml):
 
 - **`home`** (auto-connected): Grants access to non-hidden files in your home directory.
 - **`removable-media`**: Grants access to files on mounted removable media (such as `/media`, `/mnt`, and `/run/media`). Connect it manually if needed:
