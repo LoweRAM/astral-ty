@@ -37,6 +37,8 @@ parts:
         - JEMALLOC_SYS_WITH_LG_PAGE: "16"
       - to ppc64el:
         - JEMALLOC_SYS_WITH_LG_PAGE: "16"
+    prime:
+      - bin/ty
 
 apps:
   ty:
