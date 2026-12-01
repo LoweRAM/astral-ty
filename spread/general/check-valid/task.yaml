@@ -1,0 +1,10 @@
+summary: Test that ty check succeeds on a suite of valid Python files.
+
+execute: |
+  # Strictly confined snaps cannot access /root/proj (where spread unpacks the project).
+  basedir="$(mktemp -d /home/ty-test.XXXXXX)"
+  trap 'rm -rf "$basedir"' EXIT
+  cp -r fixtures "$basedir/fixtures"
+  cd "$basedir"
+
+  astral-ty.ty check fixtures/
