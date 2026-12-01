@@ -33,7 +33,6 @@ sudo snap install astral-ty
 | :--- | :--- | :--- |
 | `stable` | `sudo snap install astral-ty` | Latest stable release (default) |
 | `candidate` | `sudo snap install astral-ty --channel=candidate` | Release candidates ahead of `stable` |
-| `beta` | `sudo snap install astral-ty --channel=beta` | Beta builds for testing |
 | `edge` | `sudo snap install astral-ty --channel=edge` | Latest automated builds from `main` |
 
 To switch channels on an existing installation:
