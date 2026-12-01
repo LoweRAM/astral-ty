@@ -21,17 +21,12 @@
 
 ```bash
 sudo snap install astral-ty
+sudo snap alias astral-ty.ty ty
 ```
 
 [![Get it from the Snap Store](https://snapcraft.io/static/images/badges/en/snap-store-white.svg)](https://snapcraft.io/astral-ty)
 
 ([Don't have snapd installed?](https://snapcraft.io/docs/core/install))
-
-While the Snap Store auto-alias request for `ty` is pending, you can add the `ty` command alias manually:
-
-```bash
-sudo snap alias astral-ty.ty ty
-```
 
 ### Release channels
 
