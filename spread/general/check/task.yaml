@@ -1,0 +1,30 @@
+summary: Test that ty check succeeds on valid Python code and fails on type errors.
+
+execute: |
+  # Strictly confined snaps cannot access host /tmp or top-level dotfiles in /home/*/
+  basedir="$(mktemp -d /home/ty-test.XXXXXX)"
+  trap 'rm -rf "$basedir"' EXIT
+  workdir="$basedir/work"
+  mkdir -p "$workdir"
+  cd "$workdir"
+
+  astral-ty.ty --help >/dev/null
+
+  cat <<'EOF' > valid.py
+  def add(a: int, b: int) -> int:
+      return a + b
+
+  result: int = add(1, 2)
+  EOF
+  astral-ty.ty check valid.py
+
+  cat <<'EOF' > invalid.py
+  def add(a: int, b: int) -> int:
+      return a + b
+
+  result: int = add("a", "b")
+  EOF
+  if astral-ty.ty check invalid.py; then
+      echo "expected ty check to fail on type error" >&2
+      exit 1
+  fi
