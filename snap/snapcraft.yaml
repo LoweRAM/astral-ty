@@ -1,22 +1,14 @@
-name: astral-ty # you probably want to 'snapcraft register <name>'
-base: core24 # the base snap is the execution environment for this snap
+name: astral-ty
+base: core24
 version: 1.0.0
-summary:  An extremely fast Python type checker and language server, written in Rust.
+summary: An extremely fast Python type checker and language server, written in Rust.
 description: |
   An extremely fast Python type checker and language server, written in Rust.
 
-  # Warning
-
-  ty is in preview and is not ready for production use.
-
-  We're working hard to make ty stable and feature-complete, but until then,
-  expect to encounter bugs, missing features, and fatal errors.
-
-grade: devel # must be 'stable' to release into candidate/stable channels
+grade: stable
 confinement: strict
 
 platforms:
-  # Just the ones I can test on for now :-)
   amd64:
   arm64:
   riscv64:
