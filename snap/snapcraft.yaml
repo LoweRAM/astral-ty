@@ -1,9 +1,15 @@
 name: astral-ty
+title: ty
 base: core24
 version: 1.0.0
 summary: An extremely fast Python type checker and language server, written in Rust.
 description: |
   An extremely fast Python type checker and language server, written in Rust.
+license: MIT
+contact: https://github.com/lengau/astral-ty/issues
+issues: https://github.com/lengau/astral-ty/issues
+source-code: https://github.com/lengau/astral-ty
+website: https://docs.astral.sh/ty/
 
 grade: stable
 confinement: strict
