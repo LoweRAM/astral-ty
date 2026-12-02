@@ -1,7 +1,7 @@
 name: astral-ty
 title: ty
 base: core24
-version: 1.0.0
+adopt-info: ty
 summary: An extremely fast Python type checker and language server, written in Rust.
 description: |
   An extremely fast Python type checker and language server, written in Rust.
@@ -23,7 +23,8 @@ parts:
   ty:
     plugin: rust
     source: https://github.com/astral-sh/ty.git
-    source-tag: $SNAPCRAFT_PROJECT_VERSION
+    source-branch: main
+    source-depth: 0
     source-submodules:
       - ruff
     rust-channel: stable
@@ -42,6 +43,9 @@ parts:
       lib*.so: lib/
     prime:
       - bin/ty
+    override-build: |
+      craftctl default
+      craftctl set "version=$(git describe --tags)"
   completion:
     plugin: nil
     after: [ty]
