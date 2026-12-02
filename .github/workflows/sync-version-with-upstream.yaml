@@ -23,14 +23,22 @@ jobs:
     environment: "Candidate Branch"
     runs-on: ubuntu-slim
     steps:
+      - name: 🔑 Load deploy key
+        if: secrets.DEPLOY_KEY != ''
+        uses: webfactory/ssh-agent@dc588b651fe13675774614f8e6a936a468676387 # v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_KEY }}
       - name: 🔄 Sync version with upstream
-        uses: snapcrafters/ci/sync-version@main
+        uses: snapcrafters/ci/sync-version@9939932ba08b363c5c223bc6edd9650023bf153f # main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.ref }}
           update-script: |
+            if [[ -n "${SSH_AUTH_SOCK:-}" ]]; then
+              git remote set-url origin "git@github.com:${{ github.repository }}.git"
+            fi
             TAG=$(gh release view --repo astral-sh/ty --json tagName --jq '.tagName')
             VERSION="${TAG#v}"
             if [[ -z "${VERSION}" || "${VERSION}" == "null" ]]; then
