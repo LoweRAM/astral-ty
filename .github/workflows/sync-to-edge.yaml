@@ -1,0 +1,30 @@
+name: Sync to edge branch
+
+on:
+  push:
+    branches:
+      - candidate
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-edge:
+    name: 🔄 Sync candidate branch to edge
+    runs-on: ubuntu-slim
+    steps:
+      - name: Checkout the source
+        uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+          ref: edge
+      - name: Merge from candidate
+        run: |
+          git config --global user.name "Snapcrafters[bot]"
+          git config --global user.email "bot@bot.bot"
+
+          git merge origin/candidate -s ort -X ours -m 'chore: merge candidate to edge'
+          git push
