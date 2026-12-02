@@ -1,0 +1,15 @@
+summary: Test bash shell completion for the installed astral-ty snap.
+
+execute: |
+  test -f /snap/astral-ty/current/ty-completion.bash
+  grep -q "completer: ty-completion.bash" /snap/astral-ty/current/meta/snap.yaml
+
+  bash -c '
+    set -euo pipefail
+    source /snap/astral-ty/current/ty-completion.bash
+    complete -p astral-ty.ty
+    COMP_WORDS=(astral-ty.ty ch)
+    COMP_CWORD=1
+    _ty astral-ty.ty ch astral-ty.ty
+    printf "%s\n" "${COMPREPLY[@]}" | grep -qx check
+  '
