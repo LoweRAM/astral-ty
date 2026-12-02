@@ -15,6 +15,10 @@ jobs:
     name: 🔄 Sync candidate branch to edge
     runs-on: ubuntu-slim
     steps:
+      - name: 🔑 Load deploy key
+        uses: webfactory/ssh-agent@dc588b651fe13675774614f8e6a936a468676387 # v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.EDGE_DEPLOY_KEY }}
       - name: Checkout the source
         uses: actions/checkout@v6
         with:
@@ -26,5 +30,6 @@ jobs:
           git config --global user.name "Snapcrafters[bot]"
           git config --global user.email "bot@bot.bot"
 
+          git remote set-url origin "git@github.com:${{ github.repository }}.git"
           git merge origin/candidate -s ort -X ours -m 'chore: merge candidate to edge'
           git push
