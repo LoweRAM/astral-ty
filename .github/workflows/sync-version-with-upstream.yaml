@@ -18,17 +18,17 @@ jobs:
   sync:
     name: 🔄 Sync version with upstream
     environment: "Candidate Branch"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: 🔄 Sync version with upstream
         uses: snapcrafters/ci/sync-version@main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.ref }}
           update-script: |
-            TAG=$(
-              curl -sfL https://api.github.com/repos/astral-sh/ty/releases/latest | jq -r '.tag_name // empty'
-            )
+            TAG=$(gh release view --repo astral-sh/ty --json tagName --jq '.tagName')
             VERSION="${TAG#v}"
             if [[ -z "${VERSION}" || "${VERSION}" == "null" ]]; then
               echo "Failed to determine upstream version (got '${TAG}')" >&2
