@@ -45,10 +45,18 @@ parts:
         - JEMALLOC_SYS_WITH_LG_PAGE: "16"
     prime:
       - bin/ty
+  completion:
+    plugin: nil
+    after: [ty]
+    override-build: |
+      "${CRAFT_STAGE}/bin/ty" generate-shell-completion bash > "${CRAFT_PART_INSTALL}/ty-completion.bash"
+      echo 'complete -F _ty -o bashdefault -o default astral-ty.ty' >> "${CRAFT_PART_INSTALL}/ty-completion.bash"
+      echo 'complete -F _ty -o bashdefault -o default ty' >> "${CRAFT_PART_INSTALL}/ty-completion.bash"
 
 apps:
   ty:
     command: bin/ty
+    completer: ty-completion.bash
     plugs:
       - home
       - removable-media
