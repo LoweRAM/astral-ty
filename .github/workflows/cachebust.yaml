@@ -13,8 +13,12 @@ jobs:
   cachebust:
     runs-on: ubuntu-slim
     steps:
+      - name: 🔑 Load deploy key
+        uses: webfactory/ssh-agent@dc588b651fe13675774614f8e6a936a468676387 # v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.EDGE_DEPLOY_KEY }}
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           ref: edge
@@ -24,4 +28,5 @@ jobs:
           git config user.email "gh-runner-bot@github.com"
           git config user.name "GitHub Runner Bot"
           git commit -m 'chore: cachebust'
+          git remote set-url origin "git@github.com:${{ github.repository }}.git"
           git push
