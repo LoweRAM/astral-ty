@@ -11,7 +11,7 @@ issues: https://github.com/lengau/astral-ty/issues
 source-code: https://github.com/lengau/astral-ty
 website: https://docs.astral.sh/ty/
 
-grade: stable
+grade: devel
 confinement: strict
 
 platforms:
