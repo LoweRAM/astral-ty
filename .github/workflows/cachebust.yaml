@@ -11,13 +11,13 @@ permissions:
 
 jobs:
   cachebust:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: main  # Main branch goes to edge channel
+          ref: edge
       - run: |
           date > .cachebust
           git add .cachebust

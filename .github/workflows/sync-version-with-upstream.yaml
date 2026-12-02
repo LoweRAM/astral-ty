@@ -6,6 +6,9 @@ on:
     - cron:  '0 * * * *'
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/sync-version-with-upstream.yaml
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -18,18 +21,20 @@ jobs:
   sync:
     name: 🔄 Sync version with upstream
     environment: "Candidate Branch"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: 🔄 Sync version with upstream
         uses: snapcrafters/ci/sync-version@main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.ref }}
           update-script: |
-            VERSION=$(
-              curl -sL https://api.github.com/repos/astral-sh/ty/releases/latest | jq -r .tag_name | tr -d "v"
-            )
-            if [[ -z "${VERSION}" ]]; then
-              exit
+            TAG=$(gh release view --repo astral-sh/ty --json tagName --jq '.tagName')
+            VERSION="${TAG#v}"
+            if [[ -z "${VERSION}" || "${VERSION}" == "null" ]]; then
+              echo "Failed to determine upstream version (got '${TAG}')" >&2
+              exit 1
             fi
             sed -i 's/^\(version: \).*$/\1'"$VERSION"'/' snap/snapcraft.yaml
