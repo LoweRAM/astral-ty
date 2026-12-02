@@ -1,0 +1,60 @@
+name: Daily tests
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test the latest snap
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - ubuntu-24.04-arm
+        channel:
+          - latest/stable
+          - latest/candidate
+          - latest/edge
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Pristine Ubuntu
+        if: ${{ runner.os == 'Linux' && runner.environment == 'github-hosted' }}
+        uses: lengau/pristine-ubuntu-action@d78c7fd1394155137d9ea8190ca3fbbd2e5fff9a # v0
+
+      - name: Install
+        run: |
+          sudo snap install --channel "${{ matrix.channel }}" astral-ty
+          sudo snap connect astral-ty:removable-media || true
+
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Test
+        run: |
+          astral-ty.ty --version
+          astral-ty.ty --help
+          astral-ty.ty check --help
+          astral-ty.ty server --help
+          astral-ty.ty explain --help
+          astral-ty.ty check spread/general/check-valid/fixtures/
+          for file in spread/general/check-invalid/fixtures/*.py; do
+            echo "Checking invalid fixture: $file"
+            if output="$(astral-ty.ty check "$file" 2>&1)"; then
+              echo "expected ty check to fail on $file" >&2
+              exit 1
+            fi
+            echo "$output"
+            if echo "$output" | grep -q "Permission denied"; then
+              echo "unexpected permission error on $file" >&2
+              exit 1
+            fi
+          done
