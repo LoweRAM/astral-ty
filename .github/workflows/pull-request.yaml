@@ -27,6 +27,13 @@ jobs:
         with:
           test: true
 
+      - name: 📦 Upload snap artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: snap
+          path: ${{ steps.pack.outputs.snaps }}
+          if-no-files-found: error
+
       - name: 🔍 Review the built snap
         uses: snapcrafters/ci/review-snap@9939932ba08b363c5c223bc6edd9650023bf153f # main
         with:
