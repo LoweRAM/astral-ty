@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: 🔑 Load deploy key
-        if: secrets.DEPLOY_KEY != ''
+        if: github.event_name != 'pull_request'
         uses: webfactory/ssh-agent@dc588b651fe13675774614f8e6a936a468676387 # v0.9.0
         with:
           ssh-private-key: ${{ secrets.DEPLOY_KEY }}
