@@ -20,29 +20,26 @@ platforms:
   riscv64:
 
 parts:
-  uv-deps:
-    plugin: nil
-    build-snaps:
-      - astral-uv
-      - rustup
-    build-packages:
-      - python3-maturin
-      - python3.12-dev
-    override-build: |
-      rustup default stable
   ty:
-    after: [uv-deps]
-    plugin: uv
+    plugin: rust
     source: https://github.com/astral-sh/ty.git
     source-tag: $SNAPCRAFT_PROJECT_VERSION
     source-submodules:
       - ruff
+    rust-channel: stable
+    rust-path:
+      - ruff/crates/ty
+    build-attributes:
+      - enable-patchelf
     build-environment:
       # See: https://github.com/lengau/uv-snap/issues/10
       - to arm64:
         - JEMALLOC_SYS_WITH_LG_PAGE: "16"
       - to ppc64el:
         - JEMALLOC_SYS_WITH_LG_PAGE: "16"
+    organize:
+      ty: bin/ty
+      lib*.so: lib/
     prime:
       - bin/ty
 
