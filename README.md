@@ -56,7 +56,7 @@ The `ty` application runs under `strict` confinement and declares the following 
 
 - **Upstream source**: [`astral-sh/ty`](https://github.com/astral-sh/ty), built for `amd64`, `arm64`, and `riscv64`.
 - **Version syncing**: [`.github/workflows/sync-version-with-upstream.yaml`](.github/workflows/sync-version-with-upstream.yaml) runs hourly (and via manual dispatch) using `snapcrafters/ci/sync-version` to check the latest release tag from `astral-sh/ty` and update `version` in `snap/snapcraft.yaml`.
-- **Launchpad / Snapcraft builds**: Snap packages are built by Launchpad from this repository and published to the Snap Store. [`.github/workflows/cachebust.yaml`](.github/workflows/cachebust.yaml) runs hourly against `main` (which feeds the `edge` channel) to update `.cachebust` and trigger regular Launchpad rebuilds.
+- **Launchpad / Snapcraft builds**: Snap packages are built by Launchpad from this repository and published to the Snap Store. [`.github/workflows/cachebust.yaml`](.github/workflows/cachebust.yaml) runs hourly against `edge` to update `.cachebust` and trigger regular Launchpad rebuilds. See [`CI.md`](CI.md) for details.
 
 ## Upstream
 
