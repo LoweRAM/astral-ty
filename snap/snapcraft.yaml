@@ -1,6 +1,6 @@
 name: astral-ty
 title: ty
-base: core24
+base: core26
 version: 1.0.0
 summary: An extremely fast Python type checker and language server, written in Rust.
 description: |
